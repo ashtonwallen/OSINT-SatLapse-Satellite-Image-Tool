@@ -1,65 +1,52 @@
 # SatLapse
 
-Draw an area on a map, pull its full satellite history and replay how it
-changed. It runs in your browser with no server, account or API keys. It also
-ships as an MCP server, so AI agents can use the same engine.
+Draw an area on the map and replay the satellite images available for it. SatLapse checks clouds inside your outline and compares the same season across years so you can see where land cover changed.
 
-**Live:** <https://satlapse.ashtonwilliamallen.com> ·
-[Methodology](https://satlapse.ashtonwilliamallen.com/methodology/) ·
-[Security](https://satlapse.ashtonwilliamallen.com/security/)
+[Open SatLapse](https://satlapse.ashtonwilliamallen.com) · [Methodology](https://satlapse.ashtonwilliamallen.com/methodology/) · [Security](https://satlapse.ashtonwilliamallen.com/security/)
 
-![Ten years of Lake Oroville, California, replayed in SatLapse](docs/replay.gif)
+![Lake Oroville, California, shown in a ten-year satellite replay](docs/replay.gif)
 
-## Features
+## Imagery and projects
 
-- **Full imagery history** for any area up to 100 km²: Sentinel-2 since 2015,
-  Landsat since 1984, and NAIP aerial photos in the US
-- **Cloud screening** that measures cloud cover inside your area only
-- **Timelapse replay** with vegetation, water and built-up views, plus a
-  before/after swipe
-- **Change detection** that compares the same season across years, with a
-  confidence level on each flagged change
-- **Projects** with notes, pinned annotations, and GIF, MP4, HTML and PDF
-  exports
-- **Optional AI analysis** by copying the project into any chat, running a
-  local Ollama model or using your own key
-- **Privacy** through a strict CSP and no analytics, with your data kept in
-  your browser
+- Draw an area up to 100 km². Browse Sentinel-2 imagery from 2015 onward, Landsat from 1984 onward, and NAIP aerial photos for US locations.
+- Play a timelapse, swipe between two dates, or switch to vegetation, water, and built-up views. Flagged changes include a confidence level.
+- Add notes and pins to a saved project. Export it as a GIF, MP4, HTML, or PDF.
+- For optional AI analysis, copy the project into a chat, use a local Ollama model, or bring your own provider key.
+
+The web app runs in your browser without a server account or imagery API key. It stores project data in the browser, uses a strict content security policy, and collects no analytics.
 
 ## Run locally
 
-Needs Node 20+.
+Use Node.js 20.19 or later in the 20.x series, or Node.js 22.12 or later.
 
-```bash
+```sh
 npm install
-npm run dev     # http://localhost:5173
-npm test
-npm run build   # static site in dist/
+npm run dev
 ```
+
+Open <http://localhost:5173>.
+
+```sh
+npm test
+npm run build
+```
+
+The build writes a static site to `dist/`. The repository includes `vercel.json` for Vercel. Other static hosts can serve the same output. App settings are in `src/config/`.
 
 ## MCP server
 
-Agents can find a place, create an area, download its history, read flagged
-changes and write findings:
+The optional MCP server uses the same imagery and change analysis as the browser app. An MCP client can look up a place, download imagery for a project, read flagged changes, and save findings.
 
-```bash
+To add it to Claude Code, run this from the repository root.
+
+```sh
 claude mcp add --scope user satlapse -- npm run --silent --prefix "$(pwd)" mcp
 ```
 
-Other clients: add a stdio server that runs `npm run --silent --prefix <repo> mcp`.
-Projects save to `~/.satlapse/mcp` and open in the web app. No keys are needed.
+In other clients, configure a stdio server with `npm run --silent --prefix <repo> mcp`. It saves projects to `~/.satlapse/mcp`. The browser app can open the resulting `.satlapse` files. The MCP server needs no API key.
 
-## Deploy
+## Data credits
 
-It's a static site. `vercel.json` is set up for Vercel, and for other hosts
-the build is `npm run build` with output in `dist`. Settings live in
-`src/config/`.
-
-## Attribution
-
-Contains modified Copernicus Sentinel data. Landsat imagery courtesy of USGS.
-NAIP imagery from the USDA. Map data © OpenFreeMap, OpenMapTiles and
-OpenStreetMap contributors. Place search by Photon. Exports include the
-required credits.
+Contains modified Copernicus Sentinel data. Landsat imagery is courtesy of USGS. NAIP imagery is from USDA. Map data is © OpenFreeMap, OpenMapTiles, and OpenStreetMap contributors. Place search uses Photon. Exports include the required credits.
 
 [AGPL-3.0](LICENSE).
