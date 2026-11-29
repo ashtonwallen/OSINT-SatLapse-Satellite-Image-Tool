@@ -14,20 +14,21 @@ ships as an MCP server, so AI agents can use the same engine.
 
 - **Full imagery history** for any area up to 100 km²: Sentinel-2 since 2015,
   Landsat since 1984, and NAIP aerial photos in the US
-- **Cloud screening** measured over your area, not the whole tile
+- **Cloud screening** that measures cloud cover inside your area only
 - **Timelapse replay** with vegetation, water and built-up views, plus a
   before/after swipe
 - **Change detection** that compares the same season across years, with a
   confidence level on each flagged change
 - **Projects** with notes, pinned annotations, and GIF, MP4, HTML and PDF
   exports
-- **Optional AI analysis:** copy the project into any chat, run a local Ollama
-  model, or use your own key
-- **Private:** strict CSP, no analytics, and data stays in your browser
+- **Optional AI analysis** by copying the project into any chat, running a
+  local Ollama model or using your own key
+- **Privacy** through a strict CSP and no analytics, with your data kept in
+  your browser
 
 ## Run locally
 
-Node 20+:
+Needs Node 20+.
 
 ```bash
 npm install
